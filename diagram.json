@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "author": "Grupo SATSYNC",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -233.4, "left": -35.6, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -147.2,
+      "left": 360.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": -15, "left": 297.7, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -163.5,
+      "left": -149.5,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 35, "left": 115.2, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzz", "top": -141.6, "left": 107.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -147.6,
+      "left": 195.8,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -147.6,
+      "left": 176.6,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -147.6,
+      "left": 157.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -72,
+      "left": 181.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -72,
+      "left": 162.65,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -72,
+      "left": 143.45,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "led3:A", "uno:4", "green", [ "v0" ] ],
+    [ "led2:A", "uno:3", "green", [ "v0" ] ],
+    [ "led1:A", "uno:2", "green", [ "v0" ] ],
+    [ "r3:1", "bb1:20b.h", "", [ "$bb" ] ],
+    [ "r3:2", "bb1:bn.16", "", [ "$bb" ] ],
+    [ "led3:A", "bb1:21b.g", "", [ "$bb" ] ],
+    [ "led3:C", "bb1:20b.g", "", [ "$bb" ] ],
+    [ "led2:A", "bb1:23b.g", "", [ "$bb" ] ],
+    [ "led2:C", "bb1:22b.g", "", [ "$bb" ] ],
+    [ "r2:1", "bb1:22b.h", "", [ "$bb" ] ],
+    [ "r2:2", "bb1:bn.18", "", [ "$bb" ] ],
+    [ "led1:A", "bb1:25b.g", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:24b.g", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:24b.h", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:bn.20", "", [ "$bb" ] ],
+    [ "uno:GND.1", "bb1:bn.1", "black", [ "v-28.2", "h-115.5" ] ],
+    [ "uno:5V", "bb1:bp.1", "red", [ "v19.7", "h-160" ] ],
+    [ "lcd:GND", "bb1:bn.25", "black", [ "h0" ] ],
+    [ "lcd:VCC", "bb1:bp.25", "red", [ "h-67.2", "v57.7" ] ],
+    [ "lcd:SDA", "uno:A4", "green", [ "h-57.6", "v307.4", "h-57.6" ] ],
+    [ "lcd:SCL", "uno:A5", "green", [ "h-48", "v317.1", "h-57.6" ] ],
+    [ "ldr:AO", "uno:A0", "green", [ "v144", "h307.9" ] ],
+    [ "ldr:GND", "bb1:bn.2", "black", [ "v19.2", "h67.6" ] ],
+    [ "ldr:VCC", "bb1:bp.2", "red", [ "v9.6", "h76.8" ] ],
+    [ "rtc:SDA", "uno:A4", "green", [ "h0" ] ],
+    [ "rtc:SCL", "uno:A5", "green", [ "h0" ] ],
+    [ "rtc:5V", "bb1:bp.24", "red", [ "h0" ] ],
+    [ "rtc:GND", "bb1:bn.24", "black", [ "h0" ] ],
+    [ "btn:1.r", "uno:7", "green", [ "v0" ] ],
+    [ "btn:1.l", "bb1:bn.11", "black", [ "h0" ] ],
+    [ "buzz:2", "uno:5", "green", [ "v0" ] ],
+    [ "buzz:1", "bb1:bn.13", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
